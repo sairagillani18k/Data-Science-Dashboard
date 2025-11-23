@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saira Gillani - Data Quality Dashboard Services</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #7c3aed;
+            --accent: #06d6a0;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --background: #f8fafc;
+            --white: #ffffff;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: var(--background);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--gray-200);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-logo span {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            display: block;
+            font-weight: 500;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: var(--white);
+            padding: 140px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+        }
+
+        .hero-content {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-size: 3.8rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, var(--accent), #4ade80);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.4rem;
+            margin-bottom: 3rem;
+            opacity: 0.95;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 400;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            margin-top: 4rem;
+        }
+
+        .stat-card {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3.2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--accent), #4ade80);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.9;
+            font-weight: 600;
+        }
+
+        /* Services Section */
+        .services-section {
+            padding: 100px 0;
+            background: var(--white);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-header h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-header p {
+            font-size: 1.3rem;
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 3rem;
+        }
+
+        .service-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.4s ease;
+            border: 1px solid var(--gray-200);
+            position: relative;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .service-media {
+            position: relative;
+            height: 300px;
+            overflow: hidden;
+            background: var(--gray-100);
+        }
+
+        .service-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .service-card:hover .service-media img {
+            transform: scale(1.03);
+        }
+
+        .service-badges {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .service-badge {
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: var(--shadow);
+        }
+
+        .badge-popular {
+            background: var(--accent);
+            color: var(--white);
+        }
+
+        .badge-new {
+            background: var(--warning);
+            color: var(--white);
+        }
+
+        .badge-enterprise {
+            background: var(--secondary);
+            color: var(--white);
+        }
+
+        .service-content {
+            padding: 2.5rem;
+        }
+
+        .service-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        .service-description {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+
+        .service-features {
+            margin-bottom: 2rem;
+        }
+
+        .feature-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.8rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .feature-item i {
+            color: var(--accent);
+            font-size: 0.8rem;
+        }
+
+        .service-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.7rem;
+            margin-bottom: 2rem;
+        }
+
+        .tech-tag {
+            background: var(--gray-100);
+            color: var(--text-dark);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .tech-tag:hover {
+            background: var(--primary);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .contact-btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: block;
+            width: 100%;
+            text-align: center;
+            text-decoration: none;
+            font-size: 1.05rem;
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        /* Process Section */
+        .process-section {
+            background: var(--gray-100);
+            padding: 100px 0;
+        }
+
+        .process-steps {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin-top: 4rem;
+        }
+
+        .process-steps::before {
+            content: '';
+            position: absolute;
+            top: 60px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--gray-200);
+            z-index: 1;
+        }
+
+        .process-step {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            flex: 1;
+            padding: 0 1rem;
+        }
+
+        .step-icon {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            box-shadow: var(--shadow);
+            border: 4px solid var(--primary);
+            color: var(--primary);
+            font-size: 2rem;
+        }
+
+        .step-title {
+            font-weight: 700;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+            color: var(--text-dark);
+        }
+
+        .step-description {
+            font-size: 1rem;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: 100px 0;
+            background: var(--white);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+        }
+
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .contact-details h4 {
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+            color: var(--text-dark);
+        }
+
+        .contact-details p {
+            color: var(--text-light);
+            font-size: 1.05rem;
+        }
+
+        .contact-form {
+            background: var(--gray-100);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 1.8rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.7rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 1.2rem;
+            border: 2px solid var(--gray-200);
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        textarea.form-control {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--text-dark);
+            color: var(--white);
+            padding: 5rem 0 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 4rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-info h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--accent), #4ade80);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+
+        .footer-info p {
+            color: #94a3b8;
+            line-height: 1.7;
+            font-size: 1.1rem;
+            max-width: 500px;
+        }
+
+        .footer-contact h4 {
+            margin-bottom: 1.5rem;
+            color: var(--white);
+            font-size: 1.3rem;
+        }
+
+        .footer-contact p {
+            color: #94a3b8;
+            margin-bottom: 0.8rem;
+            font-size: 1.05rem;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #334155;
+            padding-top: 2rem;
+            text-align: center;
+            color: #94a3b8;
+            font-size: 1rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .feature-list {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.8rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .hero-stats {
+                gap: 2rem;
+                flex-wrap: wrap;
+            }
+            
+            .stat-number {
+                font-size: 2.5rem;
+            }
+            
+            .section-header h2 {
+                font-size: 2.5rem;
+            }
+            
+            .process-steps {
+                flex-direction: column;
+                gap: 3rem;
+            }
+            
+            .process-steps::before {
+                display: none;
+            }
+            
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            
+            .nav-links {
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 120px 0 60px;
+            }
+            
+            .hero-title {
+                font-size: 2.2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .section-header h2 {
+                font-size: 2rem;
+            }
+            
+            .service-content {
+                padding: 2rem;
+            }
+            
+            .service-media {
+                height: 220px;
+            }
+            
+            .contact-form {
+                padding: 2rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fadeInUp {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .delay-1 {
+            animation-delay: 0.2s;
+        }
+
+        .delay-2 {
+            animation-delay: 0.4s;
+        }
+
+        .delay-3 {
+            animation-delay: 0.6s;
+        }
+
+        .delay-4 {
+            animation-delay: 0.8s;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h1>Saira Gillani</h1>
+                <span>Data Quality & Analytics Specialist</span>
+            </div>
+            <div class="nav-links">
+                <a href="#services" class="nav-link">Dashboards</a>
+                <a href="#process" class="nav-link">Methodology</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-background"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Professional <span class="highlight">Data Quality</span> Dashboard Solutions</h1>
+                <p class="hero-subtitle">Transform your data management with comprehensive monitoring, analytics, and quality assurance dashboards tailored to your business needs</p>
+                
+                <div class="hero-stats">
+                    <div class="stat-card">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label">Dashboards Delivered</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">30+</div>
+                        <div class="stat-label">Satisfied Clients</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">5+</div>
+                        <div class="stat-label">Years Experience</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Services Section -->
+    <section id="services" class="services-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Data Quality Dashboard Services</h2>
+                <p>Comprehensive monitoring and analytics solutions to ensure data reliability, accuracy, and business readiness</p>
+            </div>
+
+            <div class="services-grid">
+                <!-- KPI Scorecard Dashboard -->
+                <div class="service-card animate-fadeInUp">
+                    <div class="service-media">
+                        <img src="https://dqops.com/docs/images/working-with-dqo/data-quality-dashboards/kpis-scorecard-dashboards3.png" alt="KPI Scorecard Dashboard">
+                        <div class="service-badges">
+                            <div class="service-badge badge-popular">Most Popular</div>
+                        </div>
+                    </div>
+                    <div class="service-content">
+                        <h3 class="service-title">KPI Scorecard Dashboard</h3>
+                        <p class="service-description">
+                            Comprehensive overview of data quality KPIs with trend analysis, performance metrics, and automated scoring. Monitor data health across all dimensions with intuitive visualizations.
+                        </p>
+                        <div class="service-features">
+                            <ul class="feature-list">
+                                <li class="feature-item"><i class="fas fa-check"></i> Real-time KPI monitoring</li>
+                                <li class="feature-item"><i class="fas fa-check"></i> Trend analysis & forecasting</li>
+                                <li class="feature-item"><i class="fas fa-check"></i> Automated quality scoring</li>
+                                <li class="feature-item"><i class="fas fa-check"></i> Multi-dimensional analysis</li>
+                                <li class="feature-item"><i class="fas fa-check"></i> Custom metric configuration</li>
+                                <li class="feature-item"><i class="fas fa-check"></i> Executive summary reports</li>
+                            </ul>
+                        </div>
+                        <div class="service-tech">
+                            <span class="tech-tag">Tableau</span>
+                            <span class="tech-tag">Power BI</span>
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">SQL</span>
+                            <span class="tech-tag">DQOps</span>
+                        </div>
+                        <a href="#contact" class="contact-btn">Request Demo</a>
+                    </div>
+                </div>
+
+                <!-- Interactive Filtering Dashboard -->
+                <div class="service-card animate-fadeInUp delay-1">
+                    <div class="service-media">
+                        <img src="https://dqops.com/docs/images/concepts/data-quality-dashboards/dashboards-filtering.png" alt="Interactive Filtering Dashboard">
+                    </div>
+                    <div class="service-content">
+                        <h3 class="service-title">Interactive Filtering Dashboard</h3>
+                        <p class="service-description">
+                            Advanced filtering capabilities with dynamic data exploration. Drill down into specific data segments, time periods, and quality dimensions for detailed analysis.
+                        </p>
+                        <div class="service-features">
+                            <ul class="feature-list">
+                                <li class="feature-item"><i class="fas fa-check"></i> Dynamic data filtering</li>
+                                <li class="feature-item"><i class="fas fa-check"></i> Multi-level drill-down</li>
+                                <li class="feature-item"><i class="fas fa-check"></i> Real-time data exploration</li>
+                                <li class="feature-item"><i class="fas fa-check"></i> Custom filter presets</li>
+                                <li class="feature-item"><i class="fas fa-check"></i> Cross-dimensional analysis</li>
+                                <li class="feature-item"><i class="fas fa-check"></i> Export filtered results</li>
+                            </ul>
+                        </div>
+                        <div class="service-tech">
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">D3.js</span>
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">Elasticsearch</span>
+                            <span class="tech-tag">API Integration</span>
+                        </div>
+                        <a href="#contact" class="contact-btn">Request Demo</a>
+                    </div>
+                </div>
+
+                <!-- Failed Checks Analysis -->
+                <div class="service-card animate-fadeInUp delay-2">
+                    <div class="service-media">
+                        <img src="https://dqops.com/docs/images/concepts/data-quality-dashboards/data-quality-failed-checks-per-table-and-day.png" alt="Failed Checks Analysis Dashboard">
+                    </div>
+                    <div class="service-content">
+                        <h3 class="service-title">Failed Checks Analysis</h3>
+                        <p class="service-description">
+                            Detailed analysis of data quality check failures with root cause identification. Track failure patterns, impact assessment, and automated alerting for critical issues.
+                        </p>
+                        <div class="service-features">
+                            <ul class="feature-list">
+                                <li class="feature-item"><i class="fas fa-check"></i> Failure pattern analysis</li>
+                                <li class="feature-item"><i class="fas fa-check"></i> Root cause identification</li>
+                                <li class="feature-item"><i class="fas fa-check"></i> Impact assessment</li>
+                                <li class="feature-item"><i class="fas fa-check"></i> Automated alerting</li>
+                                <li class="feature-item"><i class="fas fa-check"></i> Resolution tracking</li>
+                                <li class="feature-item"><i class="fas fa-check"></i> Historical failure trends</li>
+                            </ul>
+                        </div>
+                        <div class="service-tech">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">Machine Learning</span>
+                            <span class="tech-tag">Tableau</span>
+                            <span class="tech-tag">Alert Systems</span>
+                            <span class="tech-tag">Data Validation</span>
+                        </div>
+                        <a href="#contact" class="contact-btn">Request Demo</a>
+                    </div>
+                </div>
+
+                <!-- Table-level KPI Monitoring -->
+                <div class="service-card animate-fadeInUp delay-3">
+                    <div class="service-media">
+                        <img src="https://dqops.com/docs/images/concepts/data-quality-dashboards/kpis-per-table-and-day.png" alt="Table-level KPI Monitoring">
+                    </div>
+                    <div class="service-content">
+                        <h3 class="service-title">Table-level KPI Monitoring</h3>
+                        <p class="service-description">
+                            Granular monitoring of data quality KPIs at the table level with daily tracking, trend visualization, and comparative analysis across different time periods.
+                        </p>
+                        <div class="service-features">
+                            <ul class="feature-list">
+                                <li class="feature-item"><i class="fas fa-check"></i> Table-specific KPIs</li>
+                                <li class="feature-item"><i class="fas fa-check"></i> Daily trend tracking</li>
+                                <li class="feature-item"><i class="fas fa-check"></i> Comparative analysis</li>
+                                <li class="feature-item"><i class="fas fa-check"></i> Anomaly detection</li>
+                                <li class="feature-item"><i class="fas fa-check"></i> Performance benchmarking</li>
+                                <li class="feature-item"><i class="fas fa-check"></i> Automated reporting</li>
+                            </ul>
+                        </div>
+                        <div class="service-tech">
+                            <span class="tech-tag">SQL</span>
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">Tableau</span>
+                            <span class="tech-tag">Statistical Analysis</span>
+                            <span class="tech-tag">Data Profiling</span>
+                        </div>
+                        <a href="#contact" class="contact-btn">Request Demo</a>
+                    </div>
+                </div>
+
+                <!-- Historical Check Results -->
+                <div class="service-card animate-fadeInUp">
+                    <div class="service-media">
+                        <img src="https://dqops.com/docs/images/concepts/data-quality-dashboards/history-of-data-quality-check-results.png" alt="Historical Check Results">
+                    </div>
+                    <div class="service-content">
+                        <h3 class="service-title">Historical Check Results</h3>
+                        <p class="service-description">
+                            Comprehensive historical tracking of all data quality checks with timeline visualization, result analysis, and performance trend identification over extended periods.
+                        </p>
+                        <div class="service-features">
+                            <ul class="feature-list">
+                                <li class="feature-item"><i class="fas fa-check"></i> Complete check history</li>
+                                <li class="feature-item"><i class="fas fa-check"></i> Timeline visualization</li>
+                                <li class="feature-item"><i class="fas fa-check"></i> Performance trends</li>
+                                <li class="feature-item"><i class="fas fa-check"></i> Result analysis</li>
+                                <li class="feature-item"><i class="fas fa-check"></i> Change detection</li>
+                                <li class="feature-item"><i class="fas fa-check"></i> Audit compliance</li>
+                            </ul>
+                        </div>
+                        <div class="service-tech">
+                            <span class="tech-tag">Time Series DB</span>
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">Grafana</span>
+                            <span class="tech-tag">Data Warehousing</span>
+                            <span class="tech-tag">Analytics</span>
+                        </div>
+                        <a href="#contact" class="contact-btn">Request Demo</a>
+                    </div>
+                </div>
+
+                <!-- Data Completeness Monitoring -->
+                <div class="service-card animate-fadeInUp delay-1">
+                    <div class="service-media">
+                        <img src="https://dqops.com/docs/images/concepts/data-quality-dashboards/current-completeness-issues-on-columns2.png" alt="Data Completeness Monitoring">
+                    </div>
+                    <div class="service-content">
+                        <h3 class="service-title">Data Completeness Monitoring</h3>
+                        <p class="service-description">
+                            Specialized dashboard for monitoring data completeness issues at the column level with missing value analysis, pattern detection, and automated gap identification.
+                        </p>
+                        <div class="service-features">
+                            <ul class="feature-list">
+                                <li class="feature-item"><i class="fas fa-check"></i> Column-level analysis</li>
+                                <li class="feature-item"><i class="fas fa-check"></i> Missing value detection</li>
+                                <li class="feature-item"><i class="fas fa-check"></i> Pattern analysis</li>
+                                <li class="feature-item"><i class="fas fa-check"></i> Gap identification</li>
+                                <li class="feature-item"><i class="fas fa-check"></i> Impact assessment</li>
+                                <li class="feature-item"><i class="fas fa-check"></i> Automated alerts</li>
+                            </ul>
+                        </div>
+                        <div class="service-tech">
+                            <span class="tech-tag">Data Profiling</span>
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">SQL Analysis</span>
+                            <span class="tech-tag">Quality Rules</span>
+                            <span class="tech-tag">Monitoring Systems</span>
+                        </div>
+                        <a href="#contact" class="contact-btn">Request Demo</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section id="process" class="process-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Dashboard Development Process</h2>
+                <p>A structured approach to delivering high-impact data quality dashboards that drive business decisions</p>
+            </div>
+
+            <div class="process-steps">
+                <div class="process-step animate-fadeInUp">
+                    <div class="step-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="step-title">Requirement Analysis</div>
+                    <div class="step-description">
+                        Deep dive into your data ecosystem, business objectives, and quality requirements to define dashboard scope and success metrics.
+                    </div>
+                </div>
+
+                <div class="process-step animate-fadeInUp delay-1">
+                    <div class="step-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <div class="step-title">Design & Prototyping</div>
+                    <div class="step-description">
+                        Create intuitive dashboard designs with user-centric interfaces, interactive elements, and optimal data visualization strategies.
+                    </div>
+                </div>
+
+                <div class="process-step animate-fadeInUp delay-2">
+                    <div class="step-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <div class="step-title">Development & Integration</div>
+                    <div class="step-description">
+                        Build robust dashboard solutions with seamless data integration, real-time processing, and scalable architecture.
+                    </div>
+                </div>
+
+                <div class="process-step animate-fadeInUp delay-3">
+                    <div class="step-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <div class="step-title">Deployment & Training</div>
+                    <div class="step-description">
+                        Smooth deployment with comprehensive user training, documentation, and ongoing support for maximum adoption and value.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Start Your Data Quality Journey</h2>
+                <p>Get in touch to discuss your dashboard requirements and receive a personalized demo</p>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Saira Gillani</h4>
+                            <p>Data Quality & Analytics Specialist</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Email</h4>
+                            <p>Sairagillani002@gmail.com</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Phone</h4>
+                            <p>+1 706 888 874</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Availability</h4>
+                            <p>Remote projects worldwide with flexible engagement models</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form">
+                    <form id="projectForm">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" class="form-control" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" class="form-control" placeholder="Enter your email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="company">Company/Organization</label>
+                            <input type="text" id="company" class="form-control" placeholder="Enter your company name">
+                        </div>
+                        <div class="form-group">
+                            <label for="service">Dashboard Service Interested In</label>
+                            <select id="service" class="form-control" required>
+                                <option value="">Select a dashboard service</option>
+                                <option value="kpi">KPI Scorecard Dashboard</option>
+                                <option value="filtering">Interactive Filtering Dashboard</option>
+                                <option value="failed-checks">Failed Checks Analysis</option>
+                                <option value="table-kpi">Table-level KPI Monitoring</option>
+                                <option value="historical">Historical Check Results</option>
+                                <option value="completeness">Data Completeness Monitoring</option>
+                                <option value="custom">Custom Dashboard Solution</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Project Requirements & Goals</label>
+                            <textarea id="message" class="form-control" placeholder="Describe your data quality challenges and what you hope to achieve with the dashboard" required></textarea>
+                        </div>
+                        <button type="submit" class="contact-btn">Request Personalized Demo</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3>Saira Gillani</h3>
+                    <p>Specializing in enterprise data quality dashboard solutions that transform raw data into actionable insights. With expertise in data visualization, quality monitoring, and business intelligence, I help organizations make data-driven decisions with confidence.</p>
+                </div>
+                <div class="footer-contact">
+                    <h4>Get In Touch</h4>
+                    <p>Email: Saira.gillani002@gmail.com</p>
+                    <p>Phone: +1 706 888 8742</p>
+                    <p>LinkedIn: linkedin.com/in/sairagillani</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Saira Gillani - Data Quality Dashboard Services. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Form submission handling
+        document.getElementById('projectForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('name').value;
+            const service = document.getElementById('service').value;
+            const serviceText = document.getElementById('service').options[document.getElementById('service').selectedIndex].text;
+            
+            // Show success message
+            alert(`Thank you ${name}! Your demo request for "${serviceText}" has been received. I'll contact you within 24 hours to schedule a personalized demonstration.`);
+            
+            // Reset form
+            this.reset();
+        });
+
+        // Add scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fadeInUp');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all service cards and process steps
+        document.querySelectorAll('.service-card, .process-step').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.style.background = 'rgba(255, 255, 255, 0.98)';
+                navbar.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.1)';
+            } else {
+                navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+                navbar.style.boxShadow = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
